@@ -1,0 +1,23 @@
+name: Verify CISD-Net numerical extension
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r extension/requirements.txt
+      - run: cd extension && sha256sum -c SHA256SUMS
+      - run: python extension/audit_public.py
+      - run: python extension/verify.py
+      - run: python extension/references.py
+      - run: mkdir -p outputs/extension-figures outputs/extension-checks
+      - run: cd outputs/extension-figures && python ../../extension/figures.py
+      - run: cd outputs/extension-checks && python ../../extension/controls.py

@@ -1,5 +1,5 @@
 {
-  "title": "CISD-Net: Closed-Form Orthogonal Decomposition Eliminates Subspace Leakage in Field Plant Disease Recognition",
+  "title": "CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition",
   "creators": [
     {
       "name": "Alqaraleh, Saed",
@@ -7,7 +7,7 @@
       "orcid": "0000-0002-7146-3905"
     }
   ],
-  "description": "CISD-Net v1.0.1 research software. Includes original implementation, 99 frozen experimental prediction archives, numerical replay, table and figure regeneration, and expanded reproducibility documentation. The journal article DOI is pending.",
+  "description": "CISD-Net v1.1.0 research software: original 99 archived experimental records and a partly overlapping 66-fit numerical extension, geometry, weight allocation, exploratory paired comparisons and Table 7 reference readouts. No new DOI is claimed.",
   "access_right": "open",
   "license": "MIT",
   "keywords": [
@@ -16,5 +16,6 @@
     "Cayley transform",
     "frozen foundation-model embeddings",
     "reproducible research"
-  ]
+  ],
+  "version": "1.1.0"
 }

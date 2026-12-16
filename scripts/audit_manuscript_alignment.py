@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = "CISD-Net: Closed-Form Orthogonal Decomposition Eliminates Subspace Leakage in Field Plant Disease Recognition"
+TITLE = "CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition"
 
 def read_csv(filename):
     with (ROOT / filename).open(encoding="utf-8", newline="") as handle:
@@ -83,10 +83,17 @@ assert zenodo["title"] == TITLE
 assert 'family-names: "Alqaraleh"' in cff
 assert len(zenodo["creators"]) == 1
 assert zenodo["creators"][0]["name"] == "Alqaraleh, Saed"
-assert 'version: "1.0.1"' in cff
+assert 'version: "1.1.0"' in cff
 assert "75.21 ± 0.28" in readme
-assert "Figures 3–4" in readme
+assert "Figures 4–5" in readme
 
 print("PASS: exact title, sole author, splits, label counts, 99 runs,")
 print("      36 Cayley-frame measurements and headline comparisons agree.")
 print("NOTE: FieldPlant pHash sensitivity requires an additional manifest.")
+
+assert '\ndoi:' not in cff
+assert zenodo['version'] == '1.1.0'
+for filename, count in {'fits.csv':66,'distortion_per_fit.csv':63,'distortion_per_image.csv':14259,'effective_weight_fractions.csv':36,'paired_bootstrap.csv':84,'reference_summary.csv':6,'reference_predictions.csv':2716}.items():
+    assert len(read_csv('extension/evidence/'+filename)) == count, filename
+assert len(list((ROOT/'extension/evidence/predictions').glob('*.npz'))) == 66
+print('PASS: current extension counts and metadata')

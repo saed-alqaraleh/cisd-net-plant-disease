@@ -1,10 +1,10 @@
-# CISD-Net: Closed-Form Orthogonal Decomposition Eliminates Subspace Leakage in Field Plant Disease Recognition
+# CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition
 
 **Reproducible frozen-backbone experiments for plant disease recognition under background clutter**
 
-**Latest release: [v1.0.1 — Reproducibility Release](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.1)** [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24303980.svg)](https://doi.org/10.5281/zenodo.24303980)
+**v1.1.0 — numerical extension for the revised manuscript.** The original 99 records remain unchanged. The extension contains 66 distinct fits (partly overlapping the original 99; do not add the counts), 63 held-out distortion profiles, 14,259 image–fit measurements, 36 effective-weight summaries and 84 exploratory paired intervals. Three deterministic DINOv2 weighted nearest-neighbor runs and nine single-batch RanPAC fits provide six additional exploratory accuracy intervals (Table 7); neither these nor the 84 intervals enter the original Holm family. See [extension/README.md](extension/README.md) and the journal supplement for Tables S1–S4. The extension verifies archived predictions and measurements without images, checkpoints or GPU; independent raw-image extraction and 66-head refitting require the original verified feature cache or appropriate external inputs. No new DOI is asserted.
 
-**Version-specific DOI: [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).** This archived software release contains the 99 frozen prediction records, analysis regeneration, and numerical verification resources used for the accompanying paper. The previous v1.0.0 software archive remains available in the release history.
+**Historical v1.0.1 archive only:** [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).
 
 CISD-Net is a research head trained on four 224×224 visual views extracted
 from PlantDoc and FieldPlant images. It combines a joint block-Cayley Stiefel
@@ -40,10 +40,25 @@ python analysis/verify_reference.py
 python scripts/audit_manuscript_alignment.py
 ```
 
-The two regenerated numerical plots correspond to manuscript **Figures 3–4**;
+The two original regenerated numerical plots correspond to manuscript **Figures 4–5**;
 the output file names retain their original `fig2_` and `fig3_` prefixes.
 See [the manuscript-to-code map](docs/PAPER_REPRODUCIBILITY_MAP.md) and
 [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for exact output files and limitations.
+
+## Extension replay
+
+```bash
+python -m pip install -r extension/requirements.txt
+(cd extension && sha256sum -c SHA256SUMS)
+python extension/audit_public.py
+python extension/verify.py
+python extension/references.py
+mkdir -p outputs/extension-figures outputs/extension-checks
+(cd outputs/extension-figures && python ../../extension/figures.py)
+(cd outputs/extension-checks && python ../../extension/controls.py)
+```
+
+The original analysis generates Figures 4–5; the extension generates Figures 2–3. Figure 1 is not fully reconstructed by the public scripts. See the [current manuscript map](docs/PAPER_REPRODUCIBILITY_MAP.md).
 
 ## Experimental design
 
@@ -213,26 +228,4 @@ licensable, excluding upstream third-party rights. See [LICENSE](LICENSE),
 
 ## Citation
 
-**Sole author:** Saed Alqaraleh (Department of Data Science and Artificial Intelligence, Mutah University, Jordan; [ORCID](https://orcid.org/0000-0002-7146-3905)).
-The journal article DOI remains pending. The software release **v1.0.1**
-is permanently archived under DOI
-[10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).
-`CITATION.cff` provides the same title, sole author, version, and DOI.
-Cite the following **current software release**:
-
-```bibtex
-@software{cisdnet_2026,
-  title        = {CISD-Net: Closed-Form Orthogonal Decomposition Eliminates Subspace Leakage in Field Plant Disease Recognition},
-  author       = {Alqaraleh, Saed},
-  year         = {2026},
-  version      = {1.0.1},
-  doi          = {10.5281/zenodo.24303980},
-  url          = {https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.1}
-}
-```
-
-**Release history:** The original `v1.0.0` snapshot remains archived under
-[DOI: 10.5281/zenodo.24263471](https://doi.org/10.5281/zenodo.24263471).
-This older DOI must not be used to cite the updated v1.0.1 reproducibility
-package. Post-publication citation updates on `main` do not change either
-tagged software archive. The journal article DOI will be added when available.
+Saed Alqaraleh. *CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition*. Research software v1.1.0 (2026), [repository](https://github.com/saed-alqaraleh/cisd-net-plant-disease). See `CITATION.cff`. Journal and v1.1.0 archive DOIs are not assigned here. Historical v1.0.1 DOI: [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980); historical v1.0.0 DOI: [10.5281/zenodo.24263471](https://doi.org/10.5281/zenodo.24263471).

@@ -1,5 +1,7 @@
 # Reproducing CISD-Net numerical results and regeneration
 
+For the v1.1.0 extension, see [extension/README.md](extension/README.md) and [current manuscript map](docs/PAPER_REPRODUCIBILITY_MAP.md). The remainder of this document describes the preserved historical v1.0.1 workflow and its historical table/figure numbering. No new DOI is asserted.
+
 **Latest archived software version: [v1.0.1](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.1).**
 The version-specific Zenodo DOI is
 [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).
@@ -56,7 +58,7 @@ manifests and regenerated JSON. The script generates LaTeX bodies for
 output filenames begin with `fig2_` and `fig3_`, respectively. Figure 1 is
 the research teaser and Figure 2 is the LaTeX method diagram; neither
 is reconstructed from the archived prediction records. See
-[the manuscript map](docs/PAPER_REPRODUCIBILITY_MAP.md).
+[the historical manuscript map](docs/PAPER_REPRODUCIBILITY_MAP_V1_0_1.md).
 
 ## Tier 1 — CPU evidence replay (no images, GPU or network required)
 

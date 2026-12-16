@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.0 — Task-coordinate preservation numerical extension
+
+- Preserve original 99 records, source and statistics.
+- Add 66 partly overlapping fits, 63 distortion profiles, 14,259 image–fit measurements, 36 effective-weight summaries and 84 exploratory intervals.
+- Add three deterministic kNN runs and nine single-batch RanPAC fits with six exploratory intervals outside the original Holm family.
+- Add standalone verification, controls and Figures 2–3; update current manuscript mapping and citation.
+- Keep historical DOI tied to v1.0.1; no new DOI claimed.
+
 ## v1.0.1 — Reproducibility and documentation update
 
 - Added original table/figure regeneration script and frozen statistical reference JSON.

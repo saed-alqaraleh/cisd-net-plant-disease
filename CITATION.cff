@@ -1,8 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the CISD-Net v1.0.1 research software using its version-specific Zenodo DOI. The journal article DOI is pending."
-title: "CISD-Net: Closed-Form Orthogonal Decomposition Eliminates Subspace Leakage in Field Plant Disease Recognition"
-version: "1.0.1"
-doi: "10.5281/zenodo.24303980"
+message: "Please cite the CISD-Net v1.1.0 research software by version and repository URL. No v1.1.0 or journal DOI is assigned here."
+title: "CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition"
+version: "1.1.0"
 type: software
 repository-code: "https://github.com/saed-alqaraleh/cisd-net-plant-disease"
 license: MIT
