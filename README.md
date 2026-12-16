@@ -1,55 +1,86 @@
 # CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition
 
-**Reproducible frozen-backbone experiments for plant disease recognition under background clutter**
-
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25290450.svg)](https://doi.org/10.5281/zenodo.25290450) [![Verify frozen numerical evidence](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify.yml) [![Verify numerical extension](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify-extension.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify-extension.yml)
 
-**Latest release: [v1.1.0](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.1.0) · Version-specific DOI: [10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450).**
+**Exact preservation of learned task coordinates under nuisance attenuation.**
 
-**Task-coordinate preservation and numerical extension.** The original 99 records remain unchanged. The extension contains 66 distinct fits (partly overlapping the original 99; do not add the counts), 63 held-out distortion profiles, 14,259 image–fit measurements, 36 effective-weight summaries and 84 exploratory paired intervals. Three deterministic DINOv2 weighted nearest-neighbor runs and nine single-batch RanPAC fits provide six additional exploratory accuracy intervals (Table 7); neither these nor the 84 intervals enter the original Holm family. See [extension/README.md](extension/README.md) and the journal supplement for Tables S1–S4. The extension verifies archived predictions and measurements without images, checkpoints or GPU; independent raw-image extraction and 66-head refitting require the original verified feature cache or appropriate external inputs.
+CISD-Net (Counterfactual-Invariant Subspace Decomposition Network) brings together joint orthogonal subspace learning, adaptive multi-view integration and uncertainty-aware recognition. Its central contribution is a precise answer to a fundamental question in representation learning: **when can a recognition head attenuate nuisance directions without changing its designated task coordinates?**
 
-**Historical v1.0.1 archive only:** [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).
+The framework establishes a necessary and sufficient preservation criterion, derives the directional classifier penalty induced by attenuation, and evaluates coordinate distortion on held-out field photographs and weight allocation in fitted classifiers. Experiments on PlantDoc and FieldPlant link the mathematical guarantees to measurable distortion, classifier-weight allocation, predictive accuracy, selective risk and conformal prediction sets.
 
-CISD-Net is a research head trained on four 224×224 visual views extracted
-from PlantDoc and FieldPlant images. It combines a joint block-Cayley Stiefel
-parameterization for orthogonal pathology/background subspaces, a
-differentiable counterfactual pairing invariance objective, and
-validation-selected clutter-modulated split-conformal prediction sets.
+**Research software:** [v1.1.0](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.1.0) · **Permanent archive:** [10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450)
 
-This research software includes 99 frozen evaluations (3 protocols ×
-11 configurations × 3 seeds), full-precision prediction records, split
-manifests and a self-contained offline verification workflow. The numerical
-replay uses only repository files. Raw plant images, pretrained backbone
-weights, trained model checkpoints and the optional embedding cache are
-not distributed in the source repository. The annotated leaf box is required
-for crop and masked views at inference; detector error was not evaluated.
+[Research highlights](#research-highlights) · [Method](#method-at-a-glance) · [Quick start](#quick-start-reproduce-the-archived-numerical-evidence) · [Benchmark results](#benchmark-results) · [Citation](#citation)
+
+## Research highlights
+
+### Exact preservation, from theory to measurement
+
+- **Complete preservation criterion.** Coordinate distortion separates into a within-task reconstruction term and a cross-block interference term. For positive reconstruction and subtraction coefficients and a full-column-rank combined basis, preservation for every input holds exactly when the task basis is orthonormal and orthogonal to the nuisance basis.
+- **Direct geometric validation.** Joint Cayley and joint QR constructions preserve the task readout to numerical precision. The comparison with blockwise QR and soft orthogonality penalties reveals why a small cross-block overlap alone is insufficient.
+- **Directional regularization.** For a fixed gate and joint frame with positive gains, the transformation retains the linear hypothesis class while imposing an explicit direction-dependent squared-weight penalty. The attenuation study quantifies how the fitted classifier reallocates its effective weights.
+- **Matched predictive comparisons.** The same frozen representations, supplied leaf boxes and protocol partitions support comparisons with alternative basis constructions, learned gating, pooling, weighted nearest neighbors and a single-batch RanPAC readout.
+
+### Quantitative findings
+
+| Scientific question | Observed result |
+| --- | --- |
+| Does joint orthogonalization preserve the task readout? | Held-out input-normalized RMS distortion: **(1.27–1.93) × 10⁻¹⁶** for CISD-Net-S and **(1.13–1.30) × 10⁻¹⁶** for joint QR, versus **0.0339–0.1381** for blockwise QR. |
+| How closely do the selected Cayley frames satisfy orthogonality? | Maximum archived cross-block overlap below **2.1 × 10⁻¹⁵** across all 36 Cayley fits in the main comparison. |
+| How does attenuation affect fitted classifier weights? | Mean squared effective background-weight share decreases from **0.5000% → 0.2055% → 0.0254%** as the directional penalty multiplier rises from 6.25 to 16 to 100; all nine matched protocol–seed series follow the same ordering. |
+| Does preservation accompany improved recognition? | On the retained official PlantDoc split (P1), CISD-Net-S achieves **75.21 ± 0.28%** accuracy and a **+4.27 percentage-point** gain over the free-form subspace head (95% CI 1.15–7.39; Holm-adjusted p = 0.032). |
+| How do prediction sets change? | On P1, mean set size decreases from **4.07 to 2.87 labels** against free-form learning at the 95% nominal coverage target, with observed coverage of 95.2% and 95.9%, respectively. |
+| What changes at identical accuracy? | On FieldPlant, CISD-Net-S and the free-form head both achieve 93.39% accuracy, while AURCC decreases from **3.33% to 1.49%**. |
+
+The geometry guarantees apply to the learned coordinate readout at a fixed pooled input. The attenuation sweep changes both the directional penalty and the perturbation strength relative to the background gain; the measured weight allocation reflects their combined influence. The predictive results complement that guarantee rather than imply universal accuracy superiority. The full benchmark results, including reference classifiers that perform better on individual protocols, are provided below.
+
+## Method at a glance
+
+A photograph and its supplied leaf box produce four complementary views: full image, leaf crop, masked image and letterbox. A learned softmax gate integrates frozen DINOv2 features (optionally concatenated with ConvNeXt-Tiny features). The recognition head learns a joint orthonormal frame with protected and attenuated blocks, then rescales the protected, background and residual components with gains 1.00, 0.25 and 0.60 in the main setting.
+
+```mermaid
+flowchart TD
+    A["Photograph + supplied leaf box"] --> B["Four complementary views"]
+    B --> C["Frozen visual encoders"]
+    C --> D["Learned view gate · pooled feature f"]
+    D --> E["Joint orthogonal subspace frame"]
+    E --> F["Task · gain 1.00"]
+    E --> G["Background · gain 0.25"]
+    E --> H["Residual · gain 0.60"]
+    F --> I["Rescaled feature h"]
+    G --> I
+    H --> I
+    I --> J["Linear classifier"]
+    J --> K["Temperature scaling · conformal prediction sets"]
+    E -.-> L["Training: paired feature perturbations and clutter probes"]
+```
+
+The protected coordinate identity follows from the joint constraint. The paired background perturbation and masking-response probes guide the learned orientation; the validation-selected temperature and separate calibration partition support uncertainty-aware predictions.
+
+For the established mathematical parameterization, attribution, training objectives and exact implementation conventions, see [mathematical attribution and implementation details](REPRODUCIBILITY.md#mathematical-attribution-and-implementation-details).
 
 ## Quick start: reproduce the archived numerical evidence
 
+The public package supports CPU-only numerical replay without raw benchmark photographs, pretrained weights, fitted checkpoints or a feature cache. Use separate Python environments with the pinned dependency files (Python 3.11 for the original workflow; Python 3.13 for the extension).
+
 ```bash
-python -m pip install -r requirements-verify.txt
-python scripts/verify_reproduction.py
+git clone https://github.com/saed-alqaraleh/cisd-net-plant-disease.git
+cd cisd-net-plant-disease
 ```
 
-This verifies SHA-256 of the tracked release, all 99 full-precision
-prediction records and 99/99 conformal set agreement, reproduces all
-computable benchmark metrics and 3-seed aggregates, and checks FieldPlant
-export-file-stem separation. Requires no GPU, raw images or external data paths.
-For the paper's regenerated numerical tables and data figures, additionally run:
+### 1. Original benchmark and statistical replay
 
 ```bash
-python -m pip install -r requirements-analysis.txt
+python -m pip install -r requirements-verify.txt -r requirements-analysis.txt
+python scripts/verify_reproduction.py
 python analysis/recompute_v3.py
 python analysis/verify_reference.py
 python scripts/audit_manuscript_alignment.py
 ```
 
-The two original regenerated numerical plots correspond to manuscript **Figures 4–5**;
-the output file names retain their original `fig2_` and `fig3_` prefixes.
-See [the manuscript-to-code map](docs/PAPER_REPRODUCIBILITY_MAP.md) and
-[REPRODUCIBILITY.md](REPRODUCIBILITY.md) for exact output files and limitations.
+The replay verifies the repository checksum manifest, all 99 archived prediction records and exact conformal-set agreement. It regenerates the original recognition metrics, seed aggregates, paired contrasts and numerical plots corresponding to manuscript **Figures 4–5**. The historical plot filenames are retained.
 
-## Extension replay
+### 2. Extended geometry and reference comparisons
 
 ```bash
 python -m pip install -r extension/requirements.txt
@@ -62,7 +93,49 @@ mkdir -p outputs/extension-figures outputs/extension-checks
 (cd outputs/extension-checks && python ../../extension/controls.py)
 ```
 
-The original analysis generates Figures 4–5; the extension generates Figures 2–3. Figure 1 is not fully reconstructed by the public scripts. See the [current manuscript map](docs/PAPER_REPRODUCIBILITY_MAP.md).
+This workflow replays the archived extension results, regenerates the numerical figures corresponding to manuscript Figures 2–3, and executes gradient and initialization controls. The public plotting scripts reproduce the numerical content; manuscript-specific visual formatting and Figure 1 as a complete composite are not independently regenerated by these commands.
+
+See [extension replay and optional refits](extension/README.md), the [manuscript-to-code map](docs/PAPER_REPRODUCIBILITY_MAP.md) and [reproducibility instructions](REPRODUCIBILITY.md) for exact outputs, dependencies and feature-cache prerequisites.
+
+## Published research evidence
+
+| Evidence | Coverage |
+| --- | --- |
+| Original benchmark | 99 prediction records across 3 protocols, 11 configurations and 3 seed records |
+| Numerical extension | 66 distinct fits, partly overlapping the original comparison |
+| Direct geometric analysis | 63 distortion profiles and 14,259 image–fit measurements |
+| Classifier-weight analysis | 36 effective-weight summaries |
+| Extended statistical comparisons | 84 exploratory paired intervals |
+| Additional frozen-feature references | 3 deterministic weighted-neighbor runs, 9 single-batch RanPAC fits and 6 exploratory paired intervals |
+
+The original and extension fit inventories overlap and are not additive. The extension intervals and the six additional reference intervals are exploratory and separate from the original Holm-adjusted family. Full-precision evidence is available in [extension/evidence](extension/evidence/), [predictions_full_precision](predictions_full_precision/) and [results](results/).
+
+The v1.1.0 release passed all 30 prepublication checks, and both repository verification workflows are publicly recorded in [GitHub Actions](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions).
+
+## Benchmark results
+
+The comparison covers two PlantDoc partitions and one FieldPlant partition. Among the 11 original configurations, CISD-Net-S achieves the highest P1 overall accuracy and macro-F1 (75.21% and 74.19%) and the highest Q4 accuracy on both PlantDoc protocols. The expanded frozen-feature comparisons provide complementary evidence about predictive performance independently of the preservation guarantee.
+
+| Protocol | CISD-Net-S | Weighted nearest neighbors | Single-batch RanPAC |
+| --- | ---: | ---: | ---: |
+| P1 | **75.21%** | 66.01% | 75.04% |
+| P2 | 75.80% | 72.15% | **81.43%** |
+| FP | 93.39% | 96.11% | **96.37%** |
+
+The table reports top-1 accuracy for the three selected heads only. The additional classifiers use matched four-view frozen DINOv2 inputs and their own fitting rules. See the [six paired reference comparisons](extension/evidence/reference_summary.csv) and [extension metric summaries](extension/evidence/metrics_summary.csv) for complete results. The original comparison also includes cosine prototypes, GeM and dual-stream concatenation.
+
+## Benchmark cohorts
+
+| Protocol | Source | Classes | Train | Validation | Calibration | Test |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| P1 | PlantDoc, official test preserved | 24 | 1,492 | 245 | 245 | 203 |
+| P2 | PlantDoc, class-stratified split | 24 | 1,528 | 219 | 219 | 219 |
+| FP | FieldPlant, disjoint by export file stem | 5 | 761 | 129 | 126 | 257 |
+
+The historical manifest column names `label_19` and `label_6` are
+schema identifiers, **not** the number of evaluation classes. The actual
+unique label counts are 24 and five. P1 and P2 draw from the same PlantDoc
+cohort, so they are not independent external benchmarks.
 
 ## Experimental design
 
@@ -80,62 +153,9 @@ The original analysis generates Figures 4–5; the extension generates Figures 2
 | Fixed conformal alpha | 0.05; calibration-only threshold, validation-only gamma selection |
 | Source view count | 3,721 target images; 22,326 generated view records; 4 used for features |
 
-FieldPlant partitions are disjoint by export file stem, but this is not
-perceptual-duplicate disjointness. The perceptual-hash audit found
-**35 near-duplicate pairs, including 19 across partitions, touching
-10 test images**. The FieldPlant conclusions were unchanged after excluding
-those 10 test images (see `analysis/numbers_v3.json` and the corresponding manuscript analysis);
-independent re-execution of this sensitivity audit requires the optional
-earlier manifest containing perceptual hashes, not included here.
+## Detailed numerical results
 
-The score `clutter_raw` is measured from L2-normalized frozen DINOv2
-full-resize versus masked-resize embeddings. It is not a manually annotated
-background score.
-
-## Benchmark cohorts
-
-| Protocol | Source | Classes | Train | Validation | Calibration | Test |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| P1 | PlantDoc, official test preserved | 24 | 1,492 | 245 | 245 | 203 |
-| P2 | PlantDoc, class-stratified split | 24 | 1,528 | 219 | 219 | 219 |
-| FP | FieldPlant, disjoint by export file stem | 5 | 761 | 129 | 126 | 257 |
-
-The historical manifest column names `label_19` and `label_6` are
-schema identifiers, **not** the number of evaluation classes. The actual
-unique label counts are 24 and five. P1 and P2 draw from the same PlantDoc
-cohort, so they are not independent external benchmarks.
-
-## Implementation details and attribution
-
-The pathology and background bases form two column blocks of one orthonormal
-Stiefel frame. The closed-form construction is **the Stiefel Cayley transform
-of Jauch, Hoff and Dunson (2020, *Bernoulli*, 26(2):1560–1586,
-[doi:10.3150/19-BEJ1176](https://doi.org/10.3150/19-BEJ1176))**;
-we do not claim the transform itself as a new mathematical invention.
-Across 36 runs using this joint Cayley frame, the archived maximum
-cross-block overlap is 2.0220069661553594e-15 (**below 2.1e-15**).
-Orthogonality of basis directions does not imply statistical independence.
-
-The background swap **moves** each image's background coordinates towards
-another image rather than replacing them:
-`h_swap = h + s * (delta_z_B @ U_B.T)`, with `s = 0.5`.
-The pathology/background clutter probes independently minimise their own
-squared errors, each with an L2 probe-weight term of 1e-3. The **frame**
-parameters descend on the opposing quantity `L_B - L_P`; the probes do not
-minimise this adversarial frame objective.
-
-The four-view **GeM** baseline shifts each image's embeddings into the
-positive domain by subtracting its minimum entry minus `1e-3`, pools
-using exponent `2.25`, and adds the shift back. Classifier weight `W` receives
-coupled L2 regularization in the loss/gradient; the Adam update does not use
-decoupled weight decay.
-
-## Primary results
-
-Among the original 11 configurations, the best overall P1 model by Top-1 and Macro-F1 is **single-stream CISD-Net**,
-with 75.21 ± 0.28% Top-1 and 64.05% high-clutter Q4 Top-1. It does **not**
-have the best overall Top-1 on P2 (cosine-prototype does) or FieldPlant
-(dual-stream concat does). This distinction is preserved in the full table.
+The following tables retain the complete original geometry and recognition summaries for transparent comparison with the archived main study.
 
 ### Geometry and statistical dependence — manuscript Table 2
 
@@ -221,15 +241,27 @@ measurements (not inferable from the prediction NPZs alone).
 | `extension/` | Additional implementation, numerical evidence, controls, paired comparisons and figure regeneration |
 | `docs/` | Data/model provenance and numerical verification scope |
 
-## Evidence boundaries and licensing
+## Reproducibility scope and data access
 
-This release **does not** redistribute PlantDoc/FieldPlant photos or
-pretrained weights, and does not include the 99 trained checkpoint NPZs.
-Numerical validation from prediction archives and full model retraining are
-distinct reproduction tiers. Original software is under MIT; original
-author-generated records are under CC BY 4.0 to the extent they are
-licensable, excluding upstream third-party rights. See [LICENSE](LICENSE),
-[LICENSE-DATA](LICENSE-DATA) and [docs/DATA_AND_MODELS.md](docs/DATA_AND_MODELS.md).
+The supplied leaf box is part of the evaluation protocol for crop and masked views; detector error is not evaluated. Joint orthogonality establishes coordinate preservation rather than statistical independence or semantic identification of disease and nuisance factors.
+
+FieldPlant partitions are disjoint by export file stem, but this is not
+perceptual-duplicate disjointness. The perceptual-hash audit found
+**35 near-duplicate pairs, including 19 across partitions, touching
+10 test images**. The FieldPlant conclusions were unchanged after excluding
+those 10 test images (see `analysis/numbers_v3.json` and the corresponding manuscript analysis);
+independent re-execution of this sensitivity audit requires the optional
+earlier manifest containing perceptual hashes, not included here.
+
+The score `clutter_raw` is measured from L2-normalized frozen DINOv2
+full-resize versus masked-resize embeddings. It is not a manually annotated
+background score.
+
+The repository distinguishes numerical evidence replay from independent model refitting and raw-image feature extraction. The optional original frozen embedding cache and historical perceptual-hash manifest are not redistributed. Refits require the verified cache and its recorded ordering; newly extracted features must be validated before being described as reproducing the archived fits.
+
+PlantDoc and FieldPlant images and pretrained backbone weights are obtained from their respective original sources under applicable access and licensing terms. Trained checkpoints are not redistributed. See [data and model provenance](docs/DATA_AND_MODELS.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for access requirements and replication tiers.
+
+Original software is distributed under [MIT](LICENSE); eligible author-generated research records are distributed under [CC BY 4.0](LICENSE-DATA), subject to upstream third-party rights.
 
 ## Citation
 
