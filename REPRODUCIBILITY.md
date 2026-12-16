@@ -1,8 +1,8 @@
 # Reproducing CISD-Net numerical results and regeneration
 
-For the v1.1.0 extension, see [extension/README.md](extension/README.md) and [current manuscript map](docs/PAPER_REPRODUCIBILITY_MAP.md). The remainder of this document describes the preserved historical v1.0.1 workflow and its historical table/figure numbering. No new DOI is asserted.
+For the v1.1.0 extension, see [extension/README.md](extension/README.md) and [current manuscript map](docs/PAPER_REPRODUCIBILITY_MAP.md). The remainder of this document describes the preserved historical v1.0.1 workflow and its historical table/figure numbering. The current v1.1.0 software archive is permanently available at [DOI: 10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450).
 
-**Latest archived software version: [v1.0.1](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.1).**
+**Historical archived software version: [v1.0.1](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.1).**
 The version-specific Zenodo DOI is
 [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).
 This release adds numerical table and figure regeneration, comparison against
@@ -13,7 +13,7 @@ frozen results, and expanded implementation documentation.
 is archived under
 [10.5281/zenodo.24263471](https://doi.org/10.5281/zenodo.24263471).
 It does not contain the current table/figure regeneration workflow. The commands
-below apply to v1.0.1. Use the **v1.0.1 DOI** when citing this updated package.
+below describe the original v1.0.1 workflow, retained in v1.1.0. Cite the v1.0.1 DOI only for that historical archive; cite [10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450) for v1.1.0.
 
 ## Regenerating research tables and data figures
 

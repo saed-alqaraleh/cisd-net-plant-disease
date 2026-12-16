@@ -2,7 +2,11 @@
 
 **Reproducible frozen-backbone experiments for plant disease recognition under background clutter**
 
-**v1.1.0 — numerical extension for the revised manuscript.** The original 99 records remain unchanged. The extension contains 66 distinct fits (partly overlapping the original 99; do not add the counts), 63 held-out distortion profiles, 14,259 image–fit measurements, 36 effective-weight summaries and 84 exploratory paired intervals. Three deterministic DINOv2 weighted nearest-neighbor runs and nine single-batch RanPAC fits provide six additional exploratory accuracy intervals (Table 7); neither these nor the 84 intervals enter the original Holm family. See [extension/README.md](extension/README.md) and the journal supplement for Tables S1–S4. The extension verifies archived predictions and measurements without images, checkpoints or GPU; independent raw-image extraction and 66-head refitting require the original verified feature cache or appropriate external inputs. No new DOI is asserted.
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25290450.svg)](https://doi.org/10.5281/zenodo.25290450) [![Verify frozen numerical evidence](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify.yml) [![Verify numerical extension](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify-extension.yml/badge.svg?branch=main)](https://github.com/saed-alqaraleh/cisd-net-plant-disease/actions/workflows/verify-extension.yml)
+
+**Latest release: [v1.1.0](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.1.0) · Version-specific DOI: [10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450).**
+
+**Task-coordinate preservation and numerical extension.** The original 99 records remain unchanged. The extension contains 66 distinct fits (partly overlapping the original 99; do not add the counts), 63 held-out distortion profiles, 14,259 image–fit measurements, 36 effective-weight summaries and 84 exploratory paired intervals. Three deterministic DINOv2 weighted nearest-neighbor runs and nine single-batch RanPAC fits provide six additional exploratory accuracy intervals (Table 7); neither these nor the 84 intervals enter the original Holm family. See [extension/README.md](extension/README.md) and the journal supplement for Tables S1–S4. The extension verifies archived predictions and measurements without images, checkpoints or GPU; independent raw-image extraction and 66-head refitting require the original verified feature cache or appropriate external inputs.
 
 **Historical v1.0.1 archive only:** [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980).
 
@@ -128,7 +132,7 @@ decoupled weight decay.
 
 ## Primary results
 
-The best overall P1 model by Top-1 and Macro-F1 is **single-stream CISD-Net**,
+Among the original 11 configurations, the best overall P1 model by Top-1 and Macro-F1 is **single-stream CISD-Net**,
 with 75.21 ± 0.28% Top-1 and 64.05% high-clutter Q4 Top-1. It does **not**
 have the best overall Top-1 on P2 (cosine-prototype does) or FieldPlant
 (dual-stream concat does). This distinction is preserved in the full table.
@@ -214,6 +218,7 @@ measurements (not inferable from the prediction NPZs alone).
 | `manifests/` | Two final split manifests, mapping decisions, source traceability records |
 | `predictions_full_precision/` | All 99 original full-precision per-run `.npz` archives |
 | `results/` | Frozen 99-run ledger and available NVIDIA L4 profiling evidence |
+| `extension/` | Additional implementation, numerical evidence, controls, paired comparisons and figure regeneration |
 | `docs/` | Data/model provenance and numerical verification scope |
 
 ## Evidence boundaries and licensing
@@ -228,4 +233,21 @@ licensable, excluding upstream third-party rights. See [LICENSE](LICENSE),
 
 ## Citation
 
-Saed Alqaraleh. *CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition*. Research software v1.1.0 (2026), [repository](https://github.com/saed-alqaraleh/cisd-net-plant-disease). See `CITATION.cff`. Journal and v1.1.0 archive DOIs are not assigned here. Historical v1.0.1 DOI: [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980); historical v1.0.0 DOI: [10.5281/zenodo.24263471](https://doi.org/10.5281/zenodo.24263471).
+Please cite the version-specific software archive when using this release:
+
+Saed Alqaraleh (2026). *CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition* (v1.1.0). Zenodo. [10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450).
+
+```bibtex
+@software{alqaraleh_cisdnet_2026,
+  author  = {Alqaraleh, Saed},
+  title   = {CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition},
+  year    = {2026},
+  version = {1.1.0},
+  doi     = {10.5281/zenodo.25290450},
+  url     = {https://doi.org/10.5281/zenodo.25290450}
+}
+```
+
+See [CITATION.cff](CITATION.cff) for machine-readable citation metadata. The DOI identifies the software archive, not the journal article.
+
+**Release history:** [v1.0.1](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.1) — [10.5281/zenodo.24303980](https://doi.org/10.5281/zenodo.24303980); [v1.0.0](https://github.com/saed-alqaraleh/cisd-net-plant-disease/releases/tag/v1.0.0) — [10.5281/zenodo.24263471](https://doi.org/10.5281/zenodo.24263471). Each DOI identifies its own archived version. The DOI metadata added to `main` after publication does not alter the tagged v1.1.0 archive.

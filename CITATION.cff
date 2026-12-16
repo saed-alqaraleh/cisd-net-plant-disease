@@ -1,7 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the CISD-Net v1.1.0 research software by version and repository URL. No v1.1.0 or journal DOI is assigned here."
+message: "Please cite CISD-Net v1.1.0 using its version-specific Zenodo DOI."
 title: "CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition"
 version: "1.1.0"
+doi: "10.5281/zenodo.25290450"
+date-released: 2026-12-16
+url: "https://doi.org/10.5281/zenodo.25290450"
 type: software
 repository-code: "https://github.com/saed-alqaraleh/cisd-net-plant-disease"
 license: MIT
@@ -9,7 +12,7 @@ authors:
   - given-names: "Saed"
     family-names: "Alqaraleh"
     orcid: "https://orcid.org/0000-0002-7146-3905"
-    affiliation: "Department of Data Science and Artificial Intelligence, College of Information Technology, Mutah University"
+    affiliation: "Department of Data Science and Artificial Intelligence, College of Information Technology, Mutah University, Jordan"
 keywords:
   - plant disease recognition
   - counterfactual invariant learning

@@ -2,7 +2,7 @@
 
 **Article:** CISD-Net: Joint Orthogonal Subspace Learning for Exact Task-Coordinate Preservation in Field Plant Disease Recognition
 
-The original evidence and scripts remain unchanged. See the [historical v1.0.1 map](PAPER_REPRODUCIBILITY_MAP_V1_0_1.md) for historical output names and limitations. The original DOI applies only to that archive.
+The original evidence and scripts remain unchanged. See the [historical v1.0.1 map](PAPER_REPRODUCIBILITY_MAP_V1_0_1.md) for historical output names and limitations. The original DOI applies only to that archive. The current v1.1.0 software archive is [DOI: 10.5281/zenodo.25290450](https://doi.org/10.5281/zenodo.25290450).
 
 | Current item | Evidence |
 |---|---|

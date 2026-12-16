@@ -91,7 +91,8 @@ print("PASS: exact title, sole author, splits, label counts, 99 runs,")
 print("      36 Cayley-frame measurements and headline comparisons agree.")
 print("NOTE: FieldPlant pHash sensitivity requires an additional manifest.")
 
-assert '\ndoi:' not in cff
+assert 'doi: "10.5281/zenodo.25290450"' in cff
+assert 'https://doi.org/10.5281/zenodo.25290450' in readme
 assert zenodo['version'] == '1.1.0'
 for filename, count in {'fits.csv':66,'distortion_per_fit.csv':63,'distortion_per_image.csv':14259,'effective_weight_fractions.csv':36,'paired_bootstrap.csv':84,'reference_summary.csv':6,'reference_predictions.csv':2716}.items():
     assert len(read_csv('extension/evidence/'+filename)) == count, filename

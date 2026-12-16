@@ -7,7 +7,7 @@
       "orcid": "0000-0002-7146-3905"
     }
   ],
-  "description": "CISD-Net v1.1.0 research software: original 99 archived experimental records and a partly overlapping 66-fit numerical extension, geometry, weight allocation, exploratory paired comparisons and Table 7 reference readouts. No new DOI is claimed.",
+  "description": "CISD-Net v1.1.0 research software: original 99 archived experimental records and a partly overlapping 66-fit numerical extension, geometry, weight allocation, exploratory paired comparisons and Table 7 reference readouts. Numerical replay is supported without raw images, private embeddings or fitted checkpoints.",
   "access_right": "open",
   "license": "MIT",
   "keywords": [
